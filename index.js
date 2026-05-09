@@ -610,7 +610,7 @@ discordClient.on('interactionCreate', async (interaction) => {
 
 discordClient.on('messageCreate', async message => {
     if (message.author.bot) return;
-    if (!message.member.roles.cache.some((role) => role.name === 'Server Head Administrator');) return;
+    if (!message.member.roles.cache.some((role) => role.name === 'Server Head Administrator')) return;
 
     const args = message.content.trim().split(/\s+/);
     const cmdName = args[0].toLowerCase();
