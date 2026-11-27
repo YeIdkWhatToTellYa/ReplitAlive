@@ -10,7 +10,7 @@ const CONFIG = {
     API_PASSCODE: process.env.API_PASSCODE,
     DISCORD_TOKEN: process.env.DISCORD_BOT_TOKEN,
     ADMIN_ROLE: 'Server Head Administrator',
-    DATASTORE_NAME: process.env.DATASTORE_NAME || 'mainData',
+    DATASTORE_NAME: process.env.DATASTORE_NAME || 'PlayerData',
     KEY_PREFIX: process.env.DATASTORE_KEY_PREFIX ?? 'Player_',
     REQUEST_TIMEOUT: 30000,
     MAX_QUEUE_SIZE: 100,
