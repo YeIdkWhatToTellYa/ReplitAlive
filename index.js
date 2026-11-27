@@ -200,7 +200,7 @@ function handleSearch(requestId, request, body) {
     if (result?.found) {
         finish(requestId);
         const embed = makeEmbed(0x00ff00, '✅ Player Found', `**${result.playerName}** (${result.userId})`)
-            .addFields({ name: 'Server ID', value: `\`${result.serverId || 'Studio'}\`` });
+            .addFields({ name: 'Server ID', value: `\`${body.metadata?.serverId || result.serverId || 'Studio'}\`` });
         return send(request.channel, { embeds: [embed] });
     }
 
@@ -220,8 +220,10 @@ function handleServerList(requestId, request, body) {
     const result = body.data?.result;
 
     if (body.success !== false && result) {
-        request.servers.set(result.jobId || 'Studio', {
-            jobId: result.jobId || 'Studio',
+        // The bridge's own ID is unique even in Studio, where game.JobId is empty
+        const jobId = body.metadata?.serverId || result.jobId || 'Studio';
+        request.servers.set(jobId, {
+            jobId,
             players: Array.isArray(result.players) ? result.players : [],
             count: result.count || 0,
             maxPlayers: result.maxPlayers || 0
